@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>買い物メモ</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f6f7fb; color: #202333; padding: 28px 16px; }
+    main { width: min(100%, 480px); margin: 5vh auto; padding: 26px; background: white; border-radius: 22px; box-shadow: 0 10px 35px #20233312; }
+    h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    p { margin: 0 0 22px; color: #667085; }
+    form { display: flex; gap: 9px; }
+    input[type="text"] { min-width: 0; flex: 1; padding: 13px 14px; border: 1px solid #cfd3df; border-radius: 12px; font: inherit; font-size: 16px; }
+    button { border: 0; border-radius: 12px; padding: 12px 16px; background: #485fe0; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #aab5ff; outline-offset: 2px; }
+    ul { list-style: none; margin: 20px 0 0; padding: 0; }
+    li { display: flex; align-items: center; gap: 11px; padding: 12px 2px; border-bottom: 1px solid #eceef3; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    li.done span { color: #8a90a0; text-decoration: line-through; }
+    li input { width: 20px; height: 20px; accent-color: #485fe0; }
+    .delete { padding: 8px 11px; background: #f1f2f6; color: #41485a; font-size: .9rem; }
+    #empty { padding: 22px 0 4px; color: #8a90a0; text-align: center; }
+    @media (max-width: 420px) { main { margin: 2vh auto; padding: 21px 17px; } form { flex-wrap: wrap; } form input { flex-basis: 100%; } form button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>買い物メモ</h1>
+    <p>品物を追加して、買ったらチェックしましょう。</p>
+    <form id="addForm">
+      <input id="itemInput" type="text" placeholder="品物を入力" aria-label="品物" autocomplete="off">
+      <button type="submit">追加</button>
+    </form>
+    <ul id="itemList" aria-label="買い物リスト"></ul>
+    <div id="empty">品物はまだありません</div>
+  </main>
+  <script>
+    const storageKey = "shopping-list-v1";
+    const form = document.getElementById("addForm");
+    const input = document.getElementById("itemInput");
+    const list = document.getElementById("itemList");
+    const empty = document.getElementById("empty");
+    let items = [];
+
+    try { items = JSON.parse(localStorage.getItem(storageKey) || "[]"); }
+    catch { items = []; }
+
+    function save() {
+      localStorage.setItem(storageKey, JSON.stringify(items));
+    }
+
+    function render() {
+      list.replaceChildren();
+      empty.hidden = items.length > 0;
+      for (const item of items) {
+        const row = document.createElement("li");
+        if (item.checked) row.classList.add("done");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = item.checked;
+        checkbox.setAttribute("aria-label", item.text + "を購入済みにする");
+        checkbox.addEventListener("change", () => {
+          item.checked = checkbox.checked;
+          save();
+          render();
+        });
+        const label = document.createElement("span");
+        label.textContent = item.text;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete";
+        remove.textContent = "削除";
+        remove.addEventListener("click", () => {
+          items = items.filter((entry) => entry.id !== item.id);
+          save();
+          render();
+        });
+        row.append(checkbox, label, remove);
+        list.append(row);
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      items.push({ id: crypto.randomUUID(), text, checked: false });
+      save();
+      render();
+      input.value = "";
+      input.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>
