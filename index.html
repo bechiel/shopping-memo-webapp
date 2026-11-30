@@ -23,6 +23,11 @@
     li input { width: 20px; height: 20px; accent-color: #485fe0; }
     .delete { padding: 8px 11px; background: #f1f2f6; color: #41485a; font-size: .9rem; }
     #empty { padding: 22px 0 4px; color: #8a90a0; text-align: center; }
+    .creator { width: min(100%, 480px); margin: 18px auto 5vh; padding: 20px 22px; border-radius: 18px; background: #fff; box-shadow: 0 10px 35px #20233312; text-align: center; }
+    .creator h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    .creator p { margin: 0 0 14px; font-size: .92rem; }
+    .creator a { display: inline-block; padding: 11px 16px; border-radius: 12px; background: #06c755; color: white; font-weight: 650; text-decoration: none; }
+    .creator a:focus-visible { outline: 3px solid #aab5ff; outline-offset: 2px; }
     @media (max-width: 420px) { main { margin: 2vh auto; padding: 21px 17px; } form { flex-wrap: wrap; } form input { flex-basis: 100%; } form button { width: 100%; } }
   </style>
 </head>
@@ -37,6 +42,11 @@
     <ul id="itemList" aria-label="買い物リスト"></ul>
     <div id="empty">品物はまだありません</div>
   </main>
+  <section class="creator" aria-label="LINEスタンプ販売ページ">
+    <h2>べちえるさんのLINEスタンプ</h2>
+    <p>鬼灯ベアトリーチェ・ミツエルさんの作品はこちら</p>
+    <a href="https://store.line.me/stickershop/author/6799794/ja" target="_blank" rel="noopener noreferrer">販売ページを見る</a>
+  </section>
   <script>
     const storageKey = "shopping-list-v1";
     const form = document.getElementById("addForm");
@@ -98,3 +108,4 @@
   </script>
 </body>
 </html>
+
