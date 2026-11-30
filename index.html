@@ -28,7 +28,7 @@
     li span { flex: 1; overflow-wrap: anywhere; }
     li.done span { color: #8a90a0; text-decoration: line-through; }
     li input { width: 20px; height: 20px; accent-color: #485fe0; }
-    .delete { padding: 8px 11px; background: #f1f2f6; color: #41485a; font-size: .9rem; }
+    .delete { width: 42px; height: 42px; padding: 8px; background: #f1f2f6; color: #41485a; font-size: 1.1rem; line-height: 1; }
     #empty { padding: 22px 0 4px; color: #8a90a0; text-align: center; }
     .creator { width: min(100%, 480px); margin: 18px auto 5vh; padding: 20px 22px; border-radius: 18px; background: #fff; box-shadow: 0 10px 35px #20233312; text-align: center; }
     .creator h2 { margin: 0 0 8px; font-size: 1.1rem; }
@@ -45,6 +45,7 @@
       <h1>おかいものリスト</h1>
       <img class="mascot" src="character.png" alt="茶色い看板の前にいる白い猫のキャラクター">
     </div>
+    <p>品物を追加して、買ったらチェックを付けましょう。</p>
     <form id="addForm">
       <input id="itemInput" type="text" placeholder="品物を入力" aria-label="品物" autocomplete="off">
       <button type="submit">追加</button>
@@ -92,7 +93,9 @@
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "delete";
-        remove.textContent = "削除";
+        remove.textContent = "🗑️";
+        remove.setAttribute("aria-label", item.text + "を削除");
+        remove.title = "削除";
         remove.addEventListener("click", () => {
           items = items.filter((entry) => entry.id !== item.id);
           save();
