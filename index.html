@@ -10,7 +10,9 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: #f6f7fb; color: #202333; padding: 28px 16px; }
     main { width: min(100%, 480px); margin: 5vh auto; padding: 26px; background: white; border-radius: 22px; box-shadow: 0 10px 35px #20233312; }
-    h1 { margin: 0 0 8px; font-size: 1.9rem; font-family: "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; font-weight: 800; letter-spacing: .04em; background: linear-gradient(90deg, #ff719a, #ffad55 35%, #72c88a 65%, #6489f5); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 22px; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 5.7vw, 1.9rem); font-family: "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; font-weight: 800; letter-spacing: .04em; background: linear-gradient(90deg, #ff719a, #ffad55 35%, #72c88a 65%, #6489f5); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .mascot { display: block; width: clamp(88px, 24vw, 120px); aspect-ratio: 1; object-fit: contain; flex: 0 0 auto; border-radius: 19px; background: #fff; box-shadow: 0 5px 15px #593d2b1c; }
     p { margin: 0 0 22px; color: #667085; }
     form { display: flex; gap: 9px; }
     input[type="text"] { min-width: 0; flex: 1; padding: 13px 14px; border: 1px solid #cfd3df; border-radius: 12px; font: inherit; font-size: 16px; }
@@ -33,8 +35,10 @@
 </head>
 <body>
   <main>
-    <h1>おかいものリスト</h1>
-    <p>品物を追加して、買ったらチェックしましょう。</p>
+    <div class="brand">
+      <h1>おかいものリスト</h1>
+      <img class="mascot" src="character.png" alt="茶色い看板の前にいる白い猫のキャラクター">
+    </div>
     <form id="addForm">
       <input id="itemInput" type="text" placeholder="品物を入力" aria-label="品物" autocomplete="off">
       <button type="submit">追加</button>
@@ -43,8 +47,7 @@
     <div id="empty">品物はまだありません</div>
   </main>
   <section class="creator" aria-label="LINEスタンプ販売ページ">
-    <h2>べちえるさんのLINEスタンプ</h2>
-    <p>鬼灯ベアトリーチェ・ミツエルさんの作品はこちら</p>
+    <h2>べちえるのLINEスタンプ</h2>
     <a href="https://store.line.me/stickershop/author/6799794/ja" target="_blank" rel="noopener noreferrer">販売ページを見る</a>
   </section>
   <script>
